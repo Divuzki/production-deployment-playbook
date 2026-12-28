@@ -1,0 +1,12 @@
+services:
+  app:
+    build: .
+    environment:
+      ENVIRONMENT: staging
+      APP_VERSION: ${APP_VERSION:-dev}
+      LOG_LEVEL: INFO
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+    # Compose healthcheck mirrors the Dockerfile one so `docker compose ps`
+    # shows real readiness during local and staging runs.
